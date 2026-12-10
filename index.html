@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelMe · Gerador de avatar em pixel art</title>
+  <meta name="description" content="Transforme sua foto em um avatar em pixel art, direto no navegador. Sua foto não sai do seu computador.">
+  <meta property="og:title" content="PixelMe · Gerador de avatar em pixel art">
+  <meta property="og:description" content="Transforme sua foto em pixel art, direto no navegador.">
+  <meta property="og:image" content="https://lucacoxta.github.io/pixelme/preview.jpg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><span class="brand__px" aria-hidden="true"></span>PixelMe</a>
+    <a class="back" href="https://lucacoxta.github.io" target="_blank" rel="noopener">por Lucas Costa ↗</a>
+  </header>
+
+  <main class="app">
+    <section class="intro">
+      <h1>Sua foto em <span>pixel art</span>.</h1>
+      <p>Envie uma foto, ajuste o recorte e escolha o estilo. Tudo acontece no seu navegador: <b>a foto não é enviada para lugar nenhum</b>.</p>
+    </section>
+
+    <div class="work">
+      <!-- 1. Foto -->
+      <section class="card" aria-labelledby="t-foto">
+        <h2 id="t-foto"><span>1</span> Foto</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="arquivo" accept="image/*">
+          <span class="drop__icon" aria-hidden="true">⬆</span>
+          <strong>Clique ou arraste uma foto</strong>
+          <small>JPG, PNG ou WebP · funciona melhor com o rosto de frente</small>
+        </label>
+        <div class="crop" id="crop" hidden>
+          <canvas id="cv-crop" width="360" height="360" aria-label="Recorte da foto. Arraste para mover."></canvas>
+          <p class="hint">Arraste para enquadrar · use o zoom abaixo</p>
+          <label class="ctl">Zoom <input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+          <button type="button" class="link" id="trocar">Trocar foto</button>
+        </div>
+        <button type="button" class="btn btn--ghost btn--full" id="exemplo">Testar com uma foto de exemplo</button>
+      </section>
+
+      <!-- 2. Resultado -->
+      <section class="card card--result" aria-labelledby="t-res">
+        <h2 id="t-res"><span>2</span> Resultado</h2>
+        <div class="stage" id="stage">
+          <canvas id="cv-out" width="512" height="512" aria-label="Avatar em pixel art"></canvas>
+          <p class="empty" id="vazio">Seu avatar aparece aqui</p>
+          <button type="button" class="peek" id="comparar" aria-label="Segure para ver a foto original" disabled>Segure para comparar</button>
+        </div>
+        <div class="dl">
+          <label class="ctl ctl--inline">Tamanho do PNG
+            <select id="escala">
+              <option value="256">256 px</option>
+              <option value="512" selected>512 px</option>
+              <option value="1024">1024 px</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn--main" id="baixar" disabled>Baixar PNG ↓</button>
+          <button type="button" class="btn btn--ghost" id="copiar" disabled>Copiar imagem</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+
+      <!-- 3. Estilo -->
+      <section class="card card--opts" aria-labelledby="t-est">
+        <h2 id="t-est"><span>3</span> Estilo</h2>
+
+        <fieldset class="group">
+          <legend>Resolução</legend>
+          <div class="chips" id="grades"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Paleta de cores</legend>
+          <div class="palettes" id="paletas"></div>
+          <label class="ctl" id="ctl-cores">Cores <output id="out-cores">12</output><input type="range" id="cores" min="4" max="32" value="12"></label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Fundo</legend>
+          <div class="chips" id="fundos">
+            <button type="button" data-v="manter" aria-pressed="true">Manter</button>
+            <button type="button" data-v="cor" aria-pressed="false">Cor sólida</button>
+            <button type="button" data-v="transparente" aria-pressed="false">Transparente</button>
+          </div>
+          <div class="row" id="row-fundo">
+            <label class="ctl ctl--color">Cor <input type="color" id="cor-fundo" value="#c6f24e"></label>
+            <label class="ctl">Sensibilidade <output id="out-tol">22</output><input type="range" id="tol" min="5" max="60" value="22"></label>
+          </div>
+          <label class="check" id="row-contorno"><input type="checkbox" id="contorno" checked> Contorno preto em volta</label>
+          <p class="tip" id="dica-fundo">A remoção funciona melhor com fundo liso. Se apagar parte do rosto ou do cabelo, diminua a sensibilidade.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Ajustes</legend>
+          <label class="ctl">Brilho <output id="out-bri">0</output><input type="range" id="bri" min="-60" max="60" value="0"></label>
+          <label class="ctl">Contraste <output id="out-con">15</output><input type="range" id="con" min="-50" max="80" value="15"></label>
+          <label class="ctl">Saturação <output id="out-sat">15</output><input type="range" id="sat" min="-100" max="100" value="15"></label>
+          <label class="check"><input type="checkbox" id="dither"> Pontilhado (dithering), estilo jogo antigo</label>
+          <label class="check"><input type="checkbox" id="grade-on"> Mostrar a grade de pixels</label>
+        </fieldset>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Feito por <a href="https://lucacoxta.github.io" target="_blank" rel="noopener">Lucas Costa</a> · inspirado no avatar em pixel do meu portfólio · <a href="https://github.com/lucacoxta/pixelme" target="_blank" rel="noopener">código</a></p>
+  </footer>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
