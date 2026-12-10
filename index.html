@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="top">
@@ -22,19 +22,22 @@
 
   <main class="app">
     <section class="intro">
-      <h1>Sua foto em <span>pixel art</span>.</h1>
-      <p>Envie uma foto, ajuste o recorte e escolha o estilo. Tudo acontece no seu navegador: <b>a foto não é enviada para lugar nenhum</b>.</p>
+      <p class="intro__kicker">★ Novo jogo ★</p>
+      <h1><span class="t1">Pixel</span><span class="t2">Me</span></h1>
+      <p class="intro__sub">Transforme sua foto em um personagem de 8 bits.</p>
+      <p class="intro__start" aria-hidden="true">▶ Pressione start</p>
+      <p class="intro__safe">♥ Sua foto fica só no seu computador: nada é enviado para servidor nenhum.</p>
     </section>
 
     <div class="work">
       <!-- 1. Foto -->
       <section class="card" aria-labelledby="t-foto">
-        <h2 id="t-foto"><span>1</span> Foto</h2>
+        <h2 id="t-foto"><span>1</span> Escolha o jogador</h2>
         <label class="drop" id="drop">
           <input type="file" id="arquivo" accept="image/*">
           <span class="drop__icon" aria-hidden="true">⬆</span>
-          <strong>Clique ou arraste uma foto</strong>
-          <small>JPG, PNG ou WebP · funciona melhor com o rosto de frente</small>
+          <strong>Inserir foto</strong>
+          <small>clique ou arraste · JPG, PNG ou WebP · rosto de frente funciona melhor</small>
         </label>
         <div class="crop" id="crop" hidden>
           <canvas id="cv-crop" width="360" height="360" aria-label="Recorte da foto. Arraste para mover."></canvas>
@@ -42,16 +45,16 @@
           <label class="ctl">Zoom <input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
           <button type="button" class="link" id="trocar">Trocar foto</button>
         </div>
-        <button type="button" class="btn btn--ghost btn--full" id="exemplo">Testar com uma foto de exemplo</button>
+        <button type="button" class="btn btn--ghost btn--full" id="exemplo">▶ Jogar com o personagem de exemplo</button>
       </section>
 
       <!-- 2. Resultado -->
       <section class="card card--result" aria-labelledby="t-res">
-        <h2 id="t-res"><span>2</span> Resultado</h2>
+        <h2 id="t-res"><span>2</span> Seu personagem</h2>
         <div class="stage" id="stage">
           <canvas id="cv-out" width="512" height="512" aria-label="Avatar em pixel art"></canvas>
-          <p class="empty" id="vazio">Seu avatar aparece aqui</p>
-          <button type="button" class="peek" id="comparar" aria-label="Segure para ver a foto original" disabled>Segure para comparar</button>
+          <p class="empty" id="vazio">Aguardando jogador…<br><span>insira uma foto</span></p>
+          <button type="button" class="peek" id="comparar" aria-label="Segure para ver a foto original" disabled>◀ Segure p/ comparar</button>
         </div>
         <div class="dl">
           <label class="ctl ctl--inline">Tamanho do PNG
@@ -61,15 +64,15 @@
               <option value="1024">1024 px</option>
             </select>
           </label>
-          <button type="button" class="btn btn--main" id="baixar" disabled>Baixar PNG ↓</button>
-          <button type="button" class="btn btn--ghost" id="copiar" disabled>Copiar imagem</button>
+          <button type="button" class="btn btn--main" id="baixar" disabled>▼ Salvar PNG</button>
+          <button type="button" class="btn btn--ghost" id="copiar" disabled>⧉ Copiar</button>
         </div>
         <p class="status" id="status" role="status"></p>
       </section>
 
       <!-- 3. Estilo -->
       <section class="card card--opts" aria-labelledby="t-est">
-        <h2 id="t-est"><span>3</span> Estilo</h2>
+        <h2 id="t-est"><span>3</span> Customizar</h2>
 
         <fieldset class="group">
           <legend>Resolução</legend>
@@ -77,7 +80,7 @@
         </fieldset>
 
         <fieldset class="group">
-          <legend>Paleta de cores</legend>
+          <legend>Paleta</legend>
           <div class="palettes" id="paletas"></div>
           <label class="ctl" id="ctl-cores">Cores <output id="out-cores">12</output><input type="range" id="cores" min="4" max="32" value="12"></label>
         </fieldset>
@@ -98,7 +101,7 @@
         </fieldset>
 
         <fieldset class="group">
-          <legend>Ajustes</legend>
+          <legend>Atributos</legend>
           <label class="ctl">Brilho <output id="out-bri">0</output><input type="range" id="bri" min="-60" max="60" value="0"></label>
           <label class="ctl">Contraste <output id="out-con">15</output><input type="range" id="con" min="-50" max="80" value="15"></label>
           <label class="ctl">Saturação <output id="out-sat">15</output><input type="range" id="sat" min="-100" max="100" value="15"></label>

@@ -6,6 +6,10 @@ Transforme uma foto em um avatar em pixel art, direto no navegador. A foto **nã
 
 ![PixelMe](preview.jpg)
 
+## Visual
+
+Inspirado em jogos de 8 e 16 bits: janelas no estilo de caixas de diálogo de RPG, fonte pixelada, tela com linhas de CRT, cursor ▶ nas opções escolhidas e botões que afundam ao apertar.
+
 ## Funcionalidades
 
 - Envio por clique ou arrastar e soltar, com foto de exemplo para testar
