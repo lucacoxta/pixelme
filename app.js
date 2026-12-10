@@ -67,10 +67,12 @@ atualizarVisiveis();
 
 /* ---------- Carregar foto ---------- */
 const arquivo = $("#arquivo"), drop = $("#drop");
-function carregar(src) {
+function carregar(src, inicio) {
   const im = new Image();
   im.onload = () => {
-    st.img = im; st.cx = im.naturalWidth / 2; st.cy = im.naturalHeight / 2.4; st.zoom = 1.25;
+    st.img = im;
+    const i = inicio || { x: 0.5, y: 0.42, zoom: 1.25 };
+    st.cx = im.naturalWidth * i.x; st.cy = im.naturalHeight * i.y; st.zoom = i.zoom;
     $("#zoom").value = st.zoom;
     drop.hidden = true; $("#crop").hidden = false; $("#exemplo").hidden = true;
     ["#baixar", "#copiar", "#comparar"].forEach((s) => ($(s).disabled = false));
@@ -84,7 +86,7 @@ arquivo.addEventListener("change", () => { const f = arquivo.files[0]; if (f) ca
 ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("is-over"); }));
 ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("is-over"); }));
 drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f && f.type.startsWith("image/")) carregar(URL.createObjectURL(f)); });
-$("#exemplo").addEventListener("click", () => carregar("exemplo.jpg"));
+$("#exemplo").addEventListener("click", () => carregar("exemplo.jpg", { x: 0.55, y: 0.36, zoom: 2.1 }));
 $("#trocar").addEventListener("click", () => arquivo.click());
 
 /* ---------- Recorte (arrastar e zoom) ---------- */
